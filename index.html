@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Scanprofil — Découvre la vérité</title>
+  <style>
+    :root {
+      --pink: #ff1f7d;
+      --pink-dark: #e0136a;
+      --pink-light: #ff5ca1;
+      --pink-soft: #fff0f6;
+      --pink-pale: #ffe3ef;
+      --pink-border: #ffc4de;
+      --bg-top: #ffeaf3;
+      --bg-white: #ffffff;
+      --text: #16161a;
+      --text-muted: #6e6e7a;
+      --text-light: #9a9aa6;
+      --border: #ececf2;
+      --shadow-sm: 0 4px 14px rgba(17, 17, 26, 0.05);
+      --shadow-md: 0 10px 28px rgba(17, 17, 26, 0.07);
+      --shadow-pink: 0 10px 24px rgba(255, 31, 125, 0.28);
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --green-bg: #ebfbf2;
+      --green-text: #149650;
+      --blue-bg: #eef5ff;
+      --blue-text: #2166f3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f3f7;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, #fff7fb 240px, #ffffff 520px);
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 16px 16px 120px;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo Icon */
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #0d0d12;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo-icon.lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+    }
+
+    .logo-icon svg {
+      width: 62%;
+      height: 62%;
+    }
+
+    /* Floating Pill Header */
+    .pill-header {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-pill);
+      padding: 7px 8px 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 22px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-link span.accent {
+      color: var(--pink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill-sm {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-pill-sm:active { transform: scale(0.96); }
+
+    .btn-pill-white {
+      background: #f4f4f7;
+      color: var(--text);
+    }
+
+    .btn-pill-pink {
+      background: linear-gradient(135deg, #ff358b 0%, var(--pink) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 31, 125, 0.25);
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Common Elements */
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-border);
+      color: var(--pink);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 16px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff348a 0%, var(--pink) 100%);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+
+    .btn-primary:disabled {
+      background: #ffb3d2;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background: #f5f5f8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .text-center { text-align: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mb-12 { margin-bottom: 12px; }
+    .mb-16 { margin-bottom: 16px; }
+
+    /* HERO */
+    .hero-title {
+      font-size: 36px;
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+
+    .hero-pill-word {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff358b 0%, var(--pink) 100%);
+      color: #fff;
+      padding: 2px 14px 5px;
+      border-radius: 999px;
+      transition: opacity 0.25s ease;
+    }
+
+    .hero-sublabel {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin: 22px 0 12px;
+    }
+
+    /* Big CTA Cards */
+    .cta-card {
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: transform 0.14s ease;
+      position: relative;
+    }
+
+    .cta-card:active { transform: scale(0.985); }
+
+    .cta-card.pink {
+      background: linear-gradient(135deg, #ff3a8e 0%, var(--pink) 100%);
+      color: #fff;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .cta-card.white {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cta-card.pink .cta-icon { background: rgba(255, 255, 255, 0.22); }
+    .cta-card.white .cta-icon { background: var(--pink-soft); color: var(--pink); }
+
+    .cta-body { flex: 1; }
+    .cta-body h3 { font-size: 17px; font-weight: 800; margin-bottom: 3px; line-height: 1.2; }
+    .cta-body p { font-size: 13px; opacity: 0.9; line-height: 1.3; }
+    .cta-card.white .cta-body p { color: var(--text-muted); opacity: 1; }
+
+    .cta-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .cta-card.pink .cta-arrow { background: rgba(255, 255, 255, 0.24); color: #fff; }
+    .cta-card.white .cta-arrow { background: #f4f4f7; color: var(--text); }
+
+    /* Social proof */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0 12px;
+      font-size: 14px;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-stack .mini-av {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .avatar-stack .mini-av:first-child { margin-left: 0; }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 36px;
+    }
+
+    /* Landing Sections */
+    .section-block {
+      margin-top: 44px;
+    }
+
+    .section-title {
+      font-size: 29px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-align: center;
+      margin: 12px 0 10px;
+    }
+
+    .section-title .muted { color: #757582; }
+
+    .section-desc {
+      text-align: center;
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      padding: 0 8px;
+    }
+
+    /* Dark DM iPhone Mockup */
+    .iphone-frame {
+      width: 276px;
+      margin: 18px auto 10px;
+      background: #141418;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+      border: 3px solid #2a2a33;
+      color: #fff;
+    }
+
+    .iphone-screen-dark {
+      background: #0b0b0f;
+      border-radius: 30px;
+      padding: 14px 12px;
+      overflow: hidden;
+    }
+
+    .iphone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .dm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1f1f27;
+      margin-bottom: 12px;
+    }
+
+    .dm-bubble-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dm-bubble-row.right { justify-content: flex-end; }
+
+    .dm-bubble {
+      height: 28px;
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .dm-bubble.gray { background: #262630; width: 64%; }
+    .dm-bubble.purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); width: 58%; }
+    .dm-bubble.short { width: 38%; }
+
+    .dm-blur-line {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+      margin: 11px 12px;
+      filter: blur(2.5px);
+    }
+
+    .dm-input-bar {
+      margin-top: 14px;
+      background: #1b1b22;
+      border-radius: 999px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* Step Cards (01, 02, 03) */
+    .step-showcase {
+      background: #fff;
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .dotted-box {
+      background-color: #fcfbfd;
+      background-image: radial-gradient(#e4dbe2 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+      border-radius: 18px;
+      padding: 20px 14px;
+      margin-bottom: 14px;
+      border: 1px solid #f2eef4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .step-icon-sq {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .step-num-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #f3f3f6;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Score Stamp & Ring */
+    .score-demo-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      position: relative;
+    }
+
+    .stamp-mefiance {
+      position: absolute;
+      top: -8px;
+      right: 6px;
+      border: 2px solid var(--pink);
+      color: var(--pink);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      transform: rotate(-10deg);
+      background: rgba(255, 240, 246, 0.92);
+    }
+
+    .ring-62 {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: conic-gradient(var(--pink) 0% 62%, #eee 62% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ring-62-inner {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--pink);
+    }
+
+    /* Horizontal Carousel */
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .mock-phone-light {
+      flex: 0 0 265px;
+      scroll-snap-align: center;
+      background: #fff;
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .stat-mini-tile {
+      background: #f7f7fa;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .stat-mini-tile small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-mini-tile strong { font-size: 18px; font-weight: 900; }
+
+    /* Tabs */
+    .tabs-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .tab-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-pill.active {
+      background: linear-gradient(135deg, #ff358b 0%, var(--pink) 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Checklists */
+    .check-list {
+      list-style: none;
+      margin: 14px 0 18px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .check-dot.green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid #bcebd0;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open { border-color: var(--pink-border); }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .faq-q-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .faq-chevron {
+      margin-left: auto;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 16px 16px 60px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 28px 10px 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .footer-brand {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--pink);
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .footer-disclaimer {
+      font-size: 11.5px;
+      color: var(--text-light);
+      line-height: 1.5;
+      margin: 14px 0 18px;
+    }
+
+    /* Floating Bottom Bars & Toast */
+    .floating-bottom-wrap {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 406px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .floating-bottom-wrap > * { pointer-events: auto; }
+
+    .reassurance-toast {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--pink-border);
+      margin-bottom: 8px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .landing-dock {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .dock-btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dock-btn.pink {
+      background: linear-gradient(135deg, #ff358b 0%, var(--pink) 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 31, 125, 0.3);
+    }
+
+    .dock-btn.white {
+      background: #f5f5f8;
+      color: var(--text);
+    }
+
+    /* Progress segments */
+    .step-segments {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+
+    .step-seg {
+      width: 38px;
+      height: 5px;
+      border-radius: 99px;
+      background: #f0dfe7;
+    }
+
+    .step-seg.active { background: var(--pink); }
+
+    .step-caption {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    /* Gender Cards */
+    .gender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 24px 0 22px;
+    }
+
+    .gender-card {
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 24px;
+      padding: 28px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .gender-card:hover { border-color: var(--pink-border); }
+    .gender-card:active { transform: scale(0.97); }
+    .gender-emoji { font-size: 52px; display: block; margin-bottom: 10px; }
+    .gender-label { font-size: 17px; font-weight: 800; }
+
+    /* Inputs */
+    .input-box {
+      background: #fff;
+      border: 1.5px solid #dfe0e8;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .input-box:focus-within { border-color: var(--pink); }
+
+    .input-box input {
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-weight: 600;
+      width: 100%;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .error-msg {
+      display: none;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .error-msg.visible { display: block; }
+
+    /* IG Confirm Card */
+    .ig-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      margin: 18px 0 16px;
+    }
+
+    .ig-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .ig-handle-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .verified-badge {
+      display: none;
+      width: 16px;
+      height: 16px;
+      color: #0095f6;
+      flex-shrink: 0;
+    }
+
+    .verified-badge.visible { display: inline-flex; }
+
+    .ig-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .ig-avatar-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      flex-shrink: 0;
+    }
+
+    .ig-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      background: #f2f2f7;
+      display: block;
+    }
+
+    .ig-stats {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 4px;
+    }
+
+    .ig-stats strong { display: block; font-size: 17px; font-weight: 800; }
+    .ig-stats span { font-size: 11.5px; color: var(--text-muted); }
+
+    .ig-fake-btns {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .ig-btn-follow {
+      flex: 1;
+      background: #0095f6;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .ig-btn-msg {
+      flex: 1;
+      background: #efefef;
+      color: #16161a;
+      border: none;
+      border-radius: 10px;
+      padding: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .ig-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .ig-tab {
+      text-align: center;
+      padding: 8px 0;
+      color: var(--text-light);
+    }
+
+    .ig-tab.active {
+      color: var(--text);
+      border-bottom: 2px solid var(--text);
+    }
+
+    .ig-blur-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .ig-blur-tile {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      filter: blur(4px);
+      opacity: 0.7;
+    }
+
+    .found-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .found-pill {
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Preparation Screen */
+    .prep-avatar-wrap {
+      width: 110px;
+      height: 110px;
+      margin: 18px auto 22px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ff358b, #ff8fc0);
+      position: relative;
+      animation: pulseRing 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 31, 125, 0.32); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 31, 125, 0); }
+    }
+
+    .prep-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      background: #f2f2f7;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #f0e4ea;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff358b, var(--pink));
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    .prep-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #f7f7fa;
+      border: 1px solid #ededf2;
+      margin-bottom: 10px;
+      color: var(--text-light);
+      transition: all 0.25s ease;
+    }
+
+    .prep-step.active {
+      background: var(--blue-bg);
+      border-color: #c8dfff;
+      color: var(--text);
+    }
+
+    .prep-step.done {
+      background: var(--green-bg);
+      border-color: #c4f0d8;
+      color: var(--text);
+    }
+
+    .prep-step-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .prep-step-check {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .prep-step.done .prep-step-check {
+      background: #cbf5de;
+      color: var(--green-text);
+    }
+
+    /* Locked Report */
+    .lock-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .lock-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lock-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .lock-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff8e6;
+      border: 1px solid #f7e4b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+
+    .blurred-area {
+      filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .alert-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    .alert-bar { height: 10px; border-radius: 99px; }
+
+    .fake-bubble {
+      height: 34px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .fake-bubble.gray { background: #e8e8ee; width: 78%; }
+    .fake-bubble.pink { background: #ff9ec7; width: 72%; margin-left: auto; }
+    .fake-bubble.pink-soft { background: #ffe4f0; width: 82%; margin-left: auto; height: 44px; }
+
+    .report-sticky-bar {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    /* Payment Screen */
+    .pay-price {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--pink);
+      line-height: 1;
+      margin: 6px 0 22px;
+    }
+
+    .pay-price span {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .pay-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pay-col {
+      border-radius: 22px;
+      padding: 16px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pay-col.left {
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .pay-col.right {
+      background: #fff5f9;
+      border: 1px solid var(--pink-border);
+    }
+
+    .pay-col h4 {
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .pay-list { list-style: none; }
+    .pay-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .cgv-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f6f6f9;
+      border-radius: 16px;
+      padding: 13px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .cgv-box input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--pink);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- Dégradé SVG global pour que le logo reste visible sur tous les écrans -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="camGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ff9933"/>
+        <stop offset="50%" stop-color="#ff1f7d"/>
+        <stop offset="100%" stop-color="#a855f7"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="app-shell">
+
+    <!-- ==================== ÉCRAN 0 : LANDING PAGE ==================== -->
+    <section id="screen-landing" class="screen active">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>scan<span class="accent">profil</span></span>
+        </div>
+        <div class="header-actions">
+          <button class="btn-pill-sm btn-pill-white" onclick="goScreen('login')">Connexion</button>
+          <button class="btn-pill-sm btn-pill-pink" onclick="startPartnerFlow()">Commencer</button>
+        </div>
+      </header>
+
+      <!-- HERO -->
+      <h1 class="hero-title">
+        Découvre ce que<br />
+        <span id="hero-rotating-word" class="hero-pill-word">ton mec</span> te cache.
+      </h1>
+
+      <div class="text-center">
+        <span class="badge-white">🔒 Fonctionne aussi sur les comptes privés</span>
+      </div>
+
+      <p class="hero-sublabel">QUI VEUX-TU ANALYSER ?</p>
+
+      <div class="cta-card pink" onclick="startPartnerFlow()">
+        <div class="cta-icon">💔</div>
+        <div class="cta-body">
+          <h3>Analyser mon/ma partenaire</h3>
+          <p>Score de transparence, signaux suspects, coach IA</p>
+        </div>
+        <div class="cta-arrow">→</div>
+      </div>
+
+      <div class="cta-card white" onclick="startSelfFlow()">
+        <div class="cta-icon">👤</div>
+        <div class="cta-body">
+          <h3>Analyser mon profil</h3>
+          <p>Qui m'a visité, admirateurs secrets, abonnés perdus</p>
+        </div>
+        <div class="cta-arrow">→</div>
+      </div>
+
+      <div class="social-proof">
+        <div class="avatar-stack">
+          <span class="mini-av" style="background:#f97316">L</span>
+          <span class="mini-av" style="background:#ec4899">M</span>
+          <span class="mini-av" style="background:#8b5cf6">S</span>
+          <span class="mini-av" style="background:#14b8a6">A</span>
+          <span class="mini-av" style="background:#ef4444">C</span>
+        </div>
+        <span><strong>+30 000 profils</strong> analysés</span>
+      </div>
+
+      <div class="trust-row">
+        <span>🔒 Confidentiel</span>
+        <span>⚡ Résultats immédiats</span>
+        <span>📱 Sans installation</span>
+      </div>
+
+      <!-- ANALYSE DE CONVERSATION -->
+      <div class="section-block text-center">
+        <span class="badge-soft">ANALYSE DE CONVERSATION</span>
+        <h2 class="section-title">
+          Une conversation qui sonne faux. <span class="muted">L'IA repère pourquoi.</span>
+        </h2>
+
+        <div class="iphone-frame">
+          <div class="iphone-screen-dark">
+            <div class="iphone-status">
+              <span>23:47</span>
+              <span>📶 🔋</span>
+            </div>
+            <div class="dm-header">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span>‹</span>
+                <span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff358b,#fb923c);display:inline-flex;align-items:center;justify-content:center;font-size:12px;">👩</span>
+                <div style="width:76px;height:8px;background:#333;border-radius:99px;filter:blur(2px);"></div>
+              </div>
+              <span style="opacity:.7;font-size:13px;">📞 📹</span>
+            </div>
+            <div class="dm-bubble-row">
+              <div class="dm-bubble gray"><div class="dm-blur-line"></div></div>
+            </div>
+            <div class="dm-bubble-row">
+              <div class="dm-bubble gray short"><div class="dm-blur-line"></div></div>
+            </div>
+            <div class="dm-bubble-row right">
+              <div class="dm-bubble purple"><div class="dm-blur-line"></div></div>
+            </div>
+            <div class="dm-bubble-row right">
+              <div class="dm-bubble purple short"><div class="dm-blur-line"></div></div>
+            </div>
+            <div class="dm-bubble-row">
+              <div class="dm-bubble gray"><div class="dm-blur-line"></div><span style="position:absolute;bottom:-8px;left:8px;font-size:11px;">❤️</span></div>
+            </div>
+            <div class="dm-bubble-row right" style="margin-top:14px;">
+              <div class="dm-bubble purple short"><div class="dm-blur-line"></div></div>
+            </div>
+            <div class="dm-bubble-row">
+              <div class="dm-bubble gray" style="width:48px;display:flex;align-items:center;justify-content:center;letter-spacing:2px;color:#999;">•••</div>
+            </div>
+            <div class="dm-input-bar">
+              <span>📷 &nbsp; Message...</span>
+              <span>🎙️ 🖼️</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--text-light);margin-bottom:14px;">Exemple fictif</p>
+        <p style="font-size:15px;padding:0 10px;color:var(--text-muted);">
+          <strong style="color:var(--pink);">💬 scanprofil analyse vos conversations</strong> : réponses évasives, changements de ton, silences qui ne collent pas.
+        </p>
+      </div>
+
+      <!-- LE PRINCIPE -->
+      <div class="section-block">
+        <div class="text-center">
+          <span class="badge-soft">LE PRINCIPE</span>
+          <h2 class="section-title">Comment ça marche.</h2>
+          <p class="section-desc">Trois étapes. Aucune trace.</p>
+        </div>
+
+        <div class="step-showcase">
+          <div class="dotted-box text-center">
+            <div class="btn-primary" style="pointer-events:none;font-size:14.5px;padding:13px 18px;">
+              💔 Mon/ma partenaire &nbsp; →
+            </div>
+          </div>
+          <div class="step-meta-row">
+            <span class="step-icon-sq">👥</span>
+            <span class="step-num-pill">01</span>
+          </div>
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">Choisis un profil</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Le tien, ou le sien. Le pseudo vient juste après.</p>
+        </div>
+
+        <div class="step-showcase">
+          <div class="dotted-box">
+            <div style="background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow-sm);">
+              <div style="font-size:10px;font-weight:800;color:var(--text-light);letter-spacing:.06em;">ANALYSE EN COURS</div>
+              <div style="font-size:15px;font-weight:900;margin-bottom:10px;">@sacha.lmr</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <div style="flex:1;background:#f8f8fb;border-radius:12px;padding:10px;font-size:11px;">
+                  <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px;">
+                    <span>64<br><small style="font-weight:500;color:#777">Publis</small></span>
+                    <span>1 862<br><small style="font-weight:500;color:#777">Abonnés</small></span>
+                    <span>538<br><small style="font-weight:500;color:#777">Suivis</small></span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
+                    <div style="height:24px;border-radius:5px;background:#cbd5e1;filter:blur(2px);"></div>
+                    <div style="height:24px;border-radius:5px;background:#a78bfa;filter:blur(2px);"></div>
+                    <div style="height:24px;border-radius:5px;background:#f9a8d4;filter:blur(2px);"></div>
+                  </div>
+                </div>
+                <div style="font-size:11.5px;font-weight:700;line-height:2;">
+                  <div><span style="color:var(--pink);">●</span> Profil</div>
+                  <div><span style="color:var(--pink);">●</span> Abonnés</div>
+                  <div><span style="color:#d4b2c2;">●</span> Signaux</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-meta-row">
+            <span class="step-icon-sq">📡</span>
+            <span class="step-num-pill">02</span>
+          </div>
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">On analyse</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Son profil est passé au crible, en silence.</p>
+        </div>
+
+        <div class="step-showcase">
+          <div class="dotted-box">
+            <div class="score-demo-card">
+              <span class="stamp-mefiance">MÉFIANCE</span>
+              <div class="ring-62"><div class="ring-62-inner">62</div></div>
+              <div style="font-size:11.5px;line-height:1.55;">
+                <div style="font-weight:800;font-size:10.5px;color:var(--text-muted);">SCORE DE TRANSPARENCE</div>
+                <div><strong style="color:var(--pink)">+14</strong> Téléphone retourné</div>
+                <div><strong style="color:var(--pink)">+12</strong> Horaires qui changent</div>
+                <div><strong style="color:var(--pink)">+10</strong> Agacé par tes questions</div>
+                <div><strong style="color:var(--pink)">+9</strong> Contacts cachés</div>
+                <div><strong style="color:var(--pink)">+17</strong> Distance inhabituelle</div>
+              </div>
+            </div>
+          </div>
+          <div class="step-meta-row">
+            <span class="step-icon-sq">💔</span>
+            <span class="step-num-pill">03</span>
+          </div>
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:4px;">Tu sais</h3>
+          <p style="font-size:14px;color:var(--text-muted);">Un score de 0 à 100, signal par signal.</p>
+        </div>
+
+        <button class="btn-primary mt-12" onclick="startPartnerFlow()">🔍 Analyser un profil</button>
+      </div>
+
+      <!-- TES RÉSULTATS (CARROUSEL) -->
+      <div class="section-block">
+        <div class="text-center">
+          <span class="badge-soft">TES RÉSULTATS</span>
+          <h2 class="section-title">Ce que tu verras.</h2>
+          <p class="section-desc">Visites, admirateurs secrets, abonnés perdus, score de transparence, coach IA : tes résultats, en clair.</p>
+        </div>
+
+        <div class="carousel-track">
+          <div class="mock-phone-light">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:10px;">
+              <span>9:41</span><span>Mon profil</span><span>•••</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ff358b,#f97316);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">S</div>
+              <div style="font-size:12px;">
+                <strong>@sacha.lmr</strong> <span class="found-pill" style="font-size:10px;padding:2px 6px;">Compte trouvé</span>
+                <div style="color:var(--text-muted);font-size:11px;">1 862 abonnés · 538 abonnements</div>
+              </div>
+            </div>
+            <div style="background:#fff5f9;border-radius:14px;padding:10px;display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:12px;"><strong>Ils sont passés</strong><br><span style="color:var(--text-muted);font-size:11px;">Cette semaine</span></div>
+              <div style="font-size:20px;font-weight:900;">143 <span class="found-pill" style="font-size:10px;">+7</span></div>
+            </div>
+            <div class="stat-mini-grid">
+              <div class="stat-mini-tile"><small>Ne te suit pas en retour</small><strong>38</strong></div>
+              <div class="stat-mini-tile"><small>Admirateurs secrets</small><strong style="color:var(--pink);">12</strong></div>
+              <div class="stat-mini-tile"><small>Nouveaux abonnés</small><strong>7</strong></div>
+              <div class="stat-mini-tile"><small>Ne te suit plus</small><strong>5</strong></div>
+            </div>
+            <div style="background:#f7f7fa;border-radius:12px;padding:9px 10px;display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:10px;">
+              <span><strong>Comptes disparus</strong><br><span style="color:var(--text-muted);font-size:10px;">Supprimés ou bloqués</span></span>
+              <strong style="color:var(--pink);">3</strong>
+            </div>
+            <div class="btn-primary" style="font-size:12px;padding:10px;pointer-events:none;">⚡ Mettre à jour mes résultats</div>
+          </div>
+
+          <div class="mock-phone-light">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:10px;">
+              <span>9:41</span><span>Admirateurs secrets</span><span>•••</span>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:12px;">
+              <span style="background:#16161a;color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;">Cette semaine 5</span>
+              <span style="background:#f2f2f6;color:#555;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;">Avant 7</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+              <div style="display:flex;align-items:center;gap:9px;"><span style="width:32px;height:32px;border-radius:50%;background:#fde68a;display:flex;align-items:center;justify-content:center;font-weight:800;">L</span><div><strong>lou.vsr</strong><div style="font-size:11px;color:#777">Vue sur ton profil · il y a 2 h</div></div></div>
+              <div style="display:flex;align-items:center;gap:9px;"><span style="width:32px;height:32px;border-radius:50%;background:#fbcfe8;display:flex;align-items:center;justify-content:center;font-weight:800;">I</span><div><strong>ines.lvr</strong><div style="font-size:11px;color:#777">Vue sur ton profil · hier</div></div></div>
+              <div style="display:flex;align-items:center;gap:9px;"><span style="width:32px;height:32px;border-radius:50%;background:#c7d2fe;display:flex;align-items:center;justify-content:center;font-weight:800;">M</span><div><strong>mehdi_bnd</strong><div style="font-size:11px;color:#777">Demande envoyée · il y a 3 j</div></div></div>
+              <div style="display:flex;align-items:center;gap:9px;"><span style="width:32px;height:32px;border-radius:50%;background:#bbf7d0;display:flex;align-items:center;justify-content:center;font-weight:800;">S</span><div><strong>sofia.mtz</strong><div style="font-size:11px;color:#777">Vue sur ton profil · il y a 5 j</div></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="text-center" style="font-size:12px;color:var(--text-light);">Exemple fictif · glisse pour voir les autres écrans</p>
+      </div>
+
+      <!-- LE RAPPORT (ONGLETS INTERACTIFS) -->
+      <div class="section-block">
+        <div class="text-center">
+          <span class="badge-soft">LE RAPPORT</span>
+          <h2 class="section-title">Ce qu'on trouve.</h2>
+          <p class="section-desc">Visites, admirateurs, abonnés, score, coach IA : tout, en clair.</p>
+        </div>
+
+        <div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:12px;background:#faf9fc;">
+          <span style="width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🕵️</span>
+          <div style="font-size:13.5px;"><strong>100 % anonyme</strong> : la personne ne saura jamais.</div>
+        </div>
+
+        <div class="tabs-wrap" id="report-tabs">
+          <button class="tab-pill active" data-tab="visites">👁️ Visites</button>
+          <button class="tab-pill" data-tab="admirateurs">♡ Admirateurs</button>
+          <button class="tab-pill" data-tab="abonnes">👥 Abonnés</button>
+          <button class="tab-pill" data-tab="score">🧭 Score</button>
+          <button class="tab-pill" data-tab="coach">💬 Coach IA</button>
+        </div>
+
+        <div id="tab-preview-card" class="card"></div>
+
+        <button class="btn-primary mt-12" onclick="startPartnerFlow()">🔍 Analyser un profil</button>
+      </div>
+
+      <!-- CE QUE TU OBTIENS -->
+      <div class="section-block">
+        <div class="text-center">
+          <span class="badge-soft">CE QUE TU OBTIENS</span>
+          <h2 class="section-title">Deux analyses. À toi de choisir.</h2>
+        </div>
+
+        <div class="card mt-16">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="step-icon-sq" style="width:46px;height:46px;font-size:20px;">💔</span>
+            <div>
+              <h3 style="font-size:19px;font-weight:800;">Son profil</h3>
+              <p style="font-size:13px;color:var(--text-muted);">Partenaire, ex ou crush</p>
+            </div>
+          </div>
+          <ul class="check-list">
+            <li><span class="check-dot">✓</span> Score de transparence du profil</li>
+            <li><span class="check-dot">✓</span> Signaux de comportement suspects</li>
+            <li><span class="check-dot">✓</span> Analyse des conversations ambiguës</li>
+            <li><span class="check-dot">✓</span> Chronologie des événements</li>
+            <li><span class="check-dot">✓</span> Coach IA inclus 24h/24</li>
+            <li><span class="check-dot">✓</span> Analyse de tes stories (bonus)</li>
+          </ul>
+          <button class="btn-secondary" onclick="startPartnerFlow()">Analyser son profil →</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="step-icon-sq" style="width:46px;height:46px;font-size:20px;">👤</span>
+            <div>
+              <h3 style="font-size:19px;font-weight:800;">Mon profil</h3>
+              <p style="font-size:13px;color:var(--text-muted);">Qui s'intéresse à toi</p>
+            </div>
+          </div>
+          <ul class="check-list">
+            <li><span class="check-dot">✓</span> Qui a visité ton profil cette semaine</li>
+            <li><span class="check-dot">✓</span> Admirateurs secrets</li>
+            <li><span class="check-dot">✓</span> Qui ne te suit pas en retour</li>
+            <li><span class="check-dot">✓</span> Tes nouveaux abonnés et ceux perdus</li>
+            <li><span class="check-dot">✓</span> Comptes disparus ou supprimés</li>
+            <li><span class="check-dot">✓</span> Analyse de tes stories (bonus)</li>
+          </ul>
+          <button class="btn-secondary" onclick="startSelfFlow()">Analyser mon profil →</button>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="section-block" id="faq-section">
+        <div class="text-center mb-16">
+          <span class="badge-soft">FAQ</span>
+          <h2 class="section-title">Les questions.</h2>
+        </div>
+
+        <div class="faq-item open">
+          <button class="faq-q"><span class="faq-q-icon">👁️</span> La personne est-elle prévenue ? <span class="faq-chevron">⌄</span></button>
+          <div class="faq-a">Non. L'analyse est entièrement confidentielle : elle ne reçoit aucune notification et ne voit rien passer.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="faq-q-icon">🔒</span> Faut-il son mot de passe ? <span class="faq-chevron">⌄</span></button>
+          <div class="faq-a">Jamais. Le simple pseudo Instagram suffit pour lancer l'analyse sans aucun accès au compte.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="faq-q-icon">🛡️</span> Ça marche sur un compte privé ? <span class="faq-chevron">⌄</span></button>
+          <div class="faq-a">Oui, l'analyse fonctionne aussi sur les comptes privés en croisant les indicateurs publics et tes réponses.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="faq-q-icon">✨</span> C'est gratuit ? <span class="faq-chevron">⌄</span></button>
+          <div class="faq-a">La recherche du compte et l'aperçu sont gratuits. Le déblocage complet du rapport est proposé à 1 € seulement.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="faq-q-icon">🧭</span> Les résultats sont-ils fiables ? <span class="faq-chevron">⌄</span></button>
+          <div class="faq-a">Les indicateurs sont générés automatiquement à partir des données relevées et servent d'aide à la réflexion.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="faq-q-icon">⏱️</span> Je peux arrêter quand je veux ? <span class="faq-chevron">⌄</span></button>
+          <div class="faq-a">Oui, c'est résiliable à tout moment en un clic depuis ton espace.</div>
+        </div>
+      </div>
+
+      <!-- CTA FINAL -->
+      <div class="card text-center mt-24" style="padding:26px 18px;">
+        <div class="logo-icon lg" style="margin:0 auto 14px;">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+            <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+          </svg>
+        </div>
+        <h2 style="font-size:26px;font-weight:900;margin-bottom:6px;">Prêt à savoir ?</h2>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;">Choisis le profil à analyser. Personne n'est prévenu.</p>
+
+        <div class="cta-card pink" style="text-align:left;" onclick="startPartnerFlow()">
+          <div class="cta-icon">💔</div>
+          <div class="cta-body">
+            <h3>Analyser mon/ma partenaire</h3>
+            <p>Score de transparence, signaux suspects, coach IA</p>
+          </div>
+          <div class="cta-arrow">→</div>
+        </div>
+
+        <div class="cta-card white" style="text-align:left;" onclick="startSelfFlow()">
+          <div class="cta-icon">👤</div>
+          <div class="cta-body">
+            <h3>Analyser mon profil</h3>
+            <p>Qui m'a visité, admirateurs secrets, abonnés perdus</p>
+          </div>
+          <div class="cta-arrow">→</div>
+        </div>
+
+        <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">🛡️ Paiement sécurisé · Résiliable à tout moment</p>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="footer-brand">scanprofil</div>
+        <div class="footer-links">
+          <span style="cursor:pointer" onclick="startPartnerFlow()">Exemple gratuit</span>
+          <span style="cursor:pointer" onclick="document.getElementById('faq-section').scrollIntoView({behavior:'smooth'})">FAQ</span>
+          <span style="cursor:pointer" onclick="goScreen('login')">Mon compte</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-muted);">© 2026 scanprofil.net</div>
+        <p class="footer-disclaimer">
+          Les analyses produites par scanprofil sont générées automatiquement à partir des données fournies et ont un caractère purement indicatif. Elles peuvent contenir des inexactitudes ou des erreurs d'interprétation. scanprofil ne saurait être tenu responsable des décisions prises sur la base de ces résultats, ni des conséquences directes ou indirectes de leur utilisation.
+        </p>
+        <div class="footer-links" style="font-size:12px;margin-bottom:0;">
+          <span>Mentions légales</span>
+          <span>CGV</span>
+          <span>Confidentialité</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== ÉCRAN 1 : CONNEXION ==================== -->
+    <section id="screen-login" class="screen">
+      <div style="padding-top:44px;text-align:center;">
+        <div class="logo-icon lg" style="margin:0 auto 20px;cursor:pointer;" onclick="goScreen('landing')">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+            <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+          </svg>
+        </div>
+        <h1 style="font-size:28px;font-weight:900;line-height:1.18;margin-bottom:10px;">Inscris-toi pour voir tes résultats</h1>
+        <p style="font-size:14.5px;color:var(--text-muted);margin-bottom:28px;">Un code par email, pas de mot de passe.</p>
+
+        <div class="card" style="padding:22px 18px;">
+          <button class="btn-secondary" style="background:#fff;margin-bottom:16px;" onclick="startPartnerFlow()">
+            <span style="font-weight:900;color:#4285F4;">G</span> Continuer avec Google
+          </button>
+
+          <div style="display:flex;align-items:center;gap:12px;color:var(--text-light);font-size:13px;margin-bottom:16px;">
+            <span style="flex:1;height:1px;background:var(--border);"></span>
+            <span>ou</span>
+            <span style="flex:1;height:1px;background:var(--border);"></span>
+          </div>
+
+          <div class="input-box" style="margin-top:0;">
+            <input id="login-email" type="email" placeholder="toi@email.com" />
+          </div>
+
+          <button class="btn-primary" onclick="startPartnerFlow()">Recevoir un code par email</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 2 : ÉTAPE 1/2 (GENRE) ==================== -->
+    <section id="screen-gender" class="screen">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>Scanprofil</span>
+        </div>
+        <button class="btn-pill-sm btn-pill-white" onclick="goScreen('landing')">Annuler</button>
+      </header>
+
+      <div class="step-segments">
+        <span class="step-seg active"></span>
+        <span class="step-seg"></span>
+      </div>
+      <div class="step-caption">ÉTAPE 1 SUR 2</div>
+
+      <h1 class="text-center" style="font-size:28px;font-weight:900;line-height:1.18;">
+        La personne que tu veux tester est...
+      </h1>
+
+      <div class="gender-grid">
+        <div class="gender-card" onclick="selectGender('fille')">
+          <span class="gender-emoji">👩</span>
+          <div class="gender-label">Une fille</div>
+        </div>
+        <div class="gender-card" onclick="selectGender('garcon')">
+          <span class="gender-emoji">👦</span>
+          <div class="gender-label">Un garçon</div>
+        </div>
+      </div>
+
+      <p class="text-center" style="font-size:13px;color:var(--text-light);">🔒 La personne n'est jamais prévenue.</p>
+    </section>
+
+    <!-- ==================== ÉCRAN 3 : ÉTAPE 2/2 (PSEUDO PARTENAIRE) ==================== -->
+    <section id="screen-username-partner" class="screen">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>Scanprofil</span>
+        </div>
+        <button class="btn-pill-sm btn-pill-white" onclick="goScreen('landing')">Annuler</button>
+      </header>
+
+      <div class="step-segments">
+        <span class="step-seg active"></span>
+        <span class="step-seg active"></span>
+      </div>
+      <div class="step-caption">ÉTAPE 2 SUR 2</div>
+
+      <div class="text-center">
+        <span class="badge-soft">PARTENAIRE OU CRUSH</span>
+        <h1 style="font-size:28px;font-weight:900;margin:14px 0 8px;">Quel profil analyser ?</h1>
+        <p id="partner-subtitle" style="font-size:14.5px;color:var(--text-muted);padding:0 8px;">
+          Entre le pseudo Instagram de ta partenaire : on relève ce que son profil public laisse voir.
+        </p>
+      </div>
+
+      <div class="input-box">
+        <span style="font-size:20px;">📸</span>
+        <span style="color:var(--text-light);font-weight:700;">@</span>
+        <input id="input-partner-username" type="text" autocomplete="off" autocapitalize="none" placeholder="pseudo de ta partenaire" />
+      </div>
+
+      <div id="error-partner" class="error-msg"></div>
+
+      <button id="btn-analyze-partner" class="btn-primary" disabled onclick="analyzeUsername('partner')">Analyser</button>
+
+      <p class="text-center mt-16" style="font-size:13px;color:var(--text-light);">🔒 La personne n'est jamais prévenue.</p>
+      <p class="text-center mt-16">
+        <span style="font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;" onclick="startSelfFlow()">Plutôt analyser mon propre profil</span>
+      </p>
+    </section>
+
+    <!-- ==================== ÉCRAN 3B : PSEUDO MON PROFIL ==================== -->
+    <section id="screen-username-self" class="screen">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>Scanprofil</span>
+        </div>
+        <button class="btn-pill-sm btn-pill-white" onclick="goScreen('landing')">Annuler</button>
+      </header>
+
+      <div class="text-center">
+        <div class="logo-icon lg" style="margin:6px auto 16px;">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+            <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+          </svg>
+        </div>
+        <span class="badge-soft">TON COMPTE</span>
+        <h1 style="font-size:28px;font-weight:900;margin:14px 0 8px;line-height:1.15;">Quel est ton pseudo Instagram ?</h1>
+        <p style="font-size:14.5px;color:var(--text-muted);padding:0 8px;">
+          On repère qui s'intéresse à toi, qui ne te suit pas en retour et qui est parti. Sans mot de passe.
+        </p>
+      </div>
+
+      <div class="input-box">
+        <span style="font-size:20px;">📸</span>
+        <span style="color:var(--text-light);font-weight:700;">@</span>
+        <input id="input-self-username" type="text" autocomplete="off" autocapitalize="none" placeholder="ton pseudo" />
+      </div>
+
+      <div id="error-self" class="error-msg"></div>
+
+      <button id="btn-analyze-self" class="btn-primary" disabled onclick="analyzeUsername('self')">Analyser</button>
+
+      <p class="text-center mt-16" style="font-size:13px;color:var(--text-light);">🔒 La personne n'est jamais prévenue.</p>
+      <p class="text-center mt-16">
+        <span style="font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;" onclick="startPartnerFlow()">Plutôt analyser mon/ma partenaire</span>
+      </p>
+    </section>
+
+    <!-- ==================== ÉCRAN 4 : CONFIRMATION DU COMPTE ==================== -->
+    <section id="screen-confirm" class="screen">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>Scanprofil</span>
+        </div>
+        <button class="btn-pill-sm btn-pill-white" onclick="backToUsernameInput()">Modifier</button>
+      </header>
+
+      <h1 id="confirm-title" class="text-center" style="font-size:27px;font-weight:900;">Est-ce bien son compte ?</h1>
+      <p class="text-center" style="font-size:14.5px;color:var(--text-muted);margin-top:4px;">Vérifie la photo et les compteurs.</p>
+
+      <div class="ig-card">
+        <div class="ig-top-bar">
+          <div class="ig-handle-row">
+            <span>‹</span>
+            <span id="confirm-username">pseudo</span>
+            <span id="confirm-verified" class="verified-badge" title="Compte vérifié">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.4 3.4-.5.9 3.3 3 1.7-1.1 3.1 1.1 3.1-3 1.7-.9 3.3-3.4-.5L12 22l-2.4-2.4-3.4.5-.9-3.3-3-1.7 1.1-3.1-1.1-3.1 3-1.7.9-3.3 3.4.5L12 2zm-1.2 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
+            </span>
+          </div>
+          <span style="color:var(--text-muted);">🔔 &nbsp; •••</span>
+        </div>
+
+        <div class="ig-profile-row">
+          <div class="ig-avatar-ring">
+            <img id="confirm-avatar" alt="Photo de profil" />
+          </div>
+          <div class="ig-stats">
+            <div><strong id="confirm-posts">0</strong><span>publications</span></div>
+            <div><strong id="confirm-followers">0</strong><span>abonnés</span></div>
+            <div><strong id="confirm-following">0</strong><span>abonnements</span></div>
+          </div>
+        </div>
+
+        <div id="confirm-fullname" style="font-weight:700;font-size:14px;margin-bottom:4px;"></div>
+
+        <div class="ig-fake-btns">
+          <button class="ig-btn-follow" type="button">Suivre</button>
+          <button class="ig-btn-msg" type="button">Message</button>
+        </div>
+
+        <div class="ig-tabs">
+          <div class="ig-tab active">⊞</div>
+          <div class="ig-tab">🎬</div>
+          <div class="ig-tab">🏷️</div>
+        </div>
+
+        <div class="ig-blur-grid">
+          <div class="ig-blur-tile" style="background:linear-gradient(135deg,#fda4af,#f9a8d4)"></div>
+          <div class="ig-blur-tile" style="background:linear-gradient(135deg,#fcd34d,#fb923c)"></div>
+          <div class="ig-blur-tile" style="background:linear-gradient(135deg,#6ee7b7,#38bdf8)"></div>
+        </div>
+
+        <div class="found-row">
+          <span class="found-pill">✓ Compte trouvé</span>
+          <span id="confirm-time">Relevé à 13 h 04</span>
+        </div>
+      </div>
+
+      <button id="btn-confirm-yes" class="btn-primary" onclick="startPreparation()">✓ C'est bien son compte</button>
+      <button id="btn-confirm-no" class="btn-secondary mt-12" onclick="backToUsernameInput()">✕ Ce n'est pas lui/elle</button>
+
+      <p class="text-center mt-16" style="font-size:12.5px;color:var(--text-light);">La personne n'est jamais prévenue.</p>
+    </section>
+
+    <!-- ==================== ÉCRAN 5 : PRÉPARATION ==================== -->
+    <section id="screen-preparation" class="screen">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>Scanprofil</span>
+        </div>
+        <button class="btn-pill-sm btn-pill-pink" onclick="cancelPreparation()">Annuler</button>
+      </header>
+
+      <h1 class="text-center" style="font-size:27px;font-weight:900;">Préparation de ton rapport</h1>
+      <p class="text-center mt-8" style="font-weight:700;color:var(--text-muted);">📸 @<span id="prep-username">pseudo</span></p>
+
+      <div class="prep-avatar-wrap">
+        <img id="prep-avatar" alt="Avatar" />
+      </div>
+
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;">
+        <span style="color:var(--text-muted);font-weight:600;">Progression</span>
+        <span id="prep-percent">0 %</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="prep-bar" class="progress-bar-fill"></div>
+      </div>
+
+      <div id="prep-steps-list">
+        <div class="prep-step" data-step="0">
+          <div class="prep-step-ico">🔍</div>
+          <div><strong>Recherche du compte</strong><div style="font-size:12.5px;color:var(--text-muted);">Trouvé</div></div>
+          <div class="prep-step-check">✓</div>
+        </div>
+        <div class="prep-step" data-step="1">
+          <div class="prep-step-ico">👤</div>
+          <div><strong>Lecture du profil public</strong><div style="font-size:12.5px;color:var(--text-muted);">Photo et compteurs</div></div>
+          <div class="prep-step-check">✓</div>
+        </div>
+        <div class="prep-step" data-step="2">
+          <div class="prep-step-ico">👥</div>
+          <div><strong>Relevé des compteurs</strong></div>
+          <div class="prep-step-check">✓</div>
+        </div>
+        <div class="prep-step" data-step="3">
+          <div class="prep-step-ico">✨</div>
+          <div><strong>Création de ton analyse</strong></div>
+          <div class="prep-step-check">✓</div>
+        </div>
+        <div class="prep-step" data-step="4">
+          <div class="prep-step-ico">🧭</div>
+          <div><strong>Préparation de ton rapport</strong></div>
+          <div class="prep-step-check">✓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 6 : RAPPORT VERROUILLÉ ==================== -->
+    <section id="screen-report" class="screen" style="padding-bottom:150px;">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>Scanprofil</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-circle-btn" title="Paramètres">⚙️</button>
+          <button class="icon-circle-btn" title="Accueil" onclick="goScreen('landing')">↪</button>
+        </div>
+      </header>
+
+      <div class="text-center mb-16">
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--text-light);">TON RAPPORT</div>
+        <h1 style="font-size:28px;font-weight:900;margin:4px 0;">Y voir <span style="color:var(--pink);">plus clair</span></h1>
+        <div style="font-size:15px;color:var(--text-muted);font-weight:600;">@<span id="report-username">pseudo</span></div>
+      </div>
+
+      <!-- Niveau d'alerte -->
+      <div class="lock-card">
+        <div class="lock-card-head">
+          <h3 style="font-size:18px;font-weight:800;">Niveau d'alerte</h3>
+          <span class="lock-badge">🔒</span>
+        </div>
+        <div class="blurred-area">
+          <div class="alert-bars">
+            <div class="alert-bar" style="background:#22c55e;"></div>
+            <div class="alert-bar" style="background:#3b82f6;"></div>
+            <div class="alert-bar" style="background:#f97316;"></div>
+            <div class="alert-bar" style="background:#ef4444;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#666;">
+            <span>Faible</span><span>Modéré</span><span>Élevé</span><span>Très élevé</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversations ambiguës -->
+      <div class="lock-card">
+        <div class="lock-card-head">
+          <div>
+            <div class="lock-kicker">💬 CONVERSATIONS AMBIGUËS</div>
+            <h3 style="font-size:19px;font-weight:800;line-height:1.2;">Conversations ambiguës détectées</h3>
+          </div>
+          <span class="lock-badge">🔒</span>
+        </div>
+        <div class="blurred-area">
+          <div class="fake-bubble gray"></div>
+          <div class="fake-bubble pink"></div>
+          <div class="fake-bubble gray" style="width:62%;"></div>
+        </div>
+      </div>
+
+      <!-- Admirateurs secrets -->
+      <div class="lock-card">
+        <div class="lock-card-head">
+          <div>
+            <div class="lock-kicker">👁️ ADMIRATEURS SECRETS</div>
+            <h3 style="font-size:19px;font-weight:800;">Repérés dans ton analyse</h3>
+          </div>
+          <span class="lock-badge">🔒</span>
+        </div>
+        <div class="blurred-area" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:10px;"><span style="width:36px;height:36px;border-radius:50%;background:#ddd;"></span><div style="flex:1;height:14px;background:#e5e5ec;border-radius:99px;"></div><div style="width:52px;height:14px;background:#eee;border-radius:99px;"></div></div>
+          <div style="display:flex;align-items:center;gap:10px;"><span style="width:36px;height:36px;border-radius:50%;background:#ddd;"></span><div style="flex:1;height:14px;background:#e5e5ec;border-radius:99px;"></div><div style="width:52px;height:14px;background:#eee;border-radius:99px;"></div></div>
+          <div style="display:flex;align-items:center;gap:10px;"><span style="width:36px;height:36px;border-radius:50%;background:#ddd;"></span><div style="flex:1;height:14px;background:#e5e5ec;border-radius:99px;"></div><div style="width:52px;height:14px;background:#eee;border-radius:99px;"></div></div>
+        </div>
+      </div>
+
+      <div class="text-center" style="margin:22px 0;">
+        <p style="font-size:14.5px;color:var(--text-muted);margin-bottom:14px;">
+          Débloque ton rapport pour obtenir ton niveau d'alerte, ton score de signaux et la conversation à avoir.
+        </p>
+        <span class="badge-soft" style="text-transform:none;font-size:13px;margin-bottom:14px;">Plus que 2 places restantes</span>
+        <button class="btn-primary" onclick="goScreen('payment')">Débloquer mon rapport complet</button>
+        <p style="font-size:12.5px;color:var(--text-light);margin-top:10px;">Une fois débloqué, quelques questions sur ta situation (2 minutes) personnalisent ton rapport.</p>
+      </div>
+
+      <h3 class="text-center" style="font-size:19px;font-weight:900;margin:22px 0 14px;">Ce que contient ton rapport complet</h3>
+
+      <!-- Ton analyse personnalisée -->
+      <div class="lock-card">
+        <div class="lock-card-head">
+          <div>
+            <div class="lock-kicker">✨ TON ANALYSE PERSONNALISÉE</div>
+            <h3 style="font-size:18px;font-weight:800;line-height:1.25;">Ta situation lue point par point, avec des pistes concrètes</h3>
+          </div>
+          <span class="lock-badge">🔒</span>
+        </div>
+        <div class="blurred-area">
+          <div style="height:12px;background:#e7e7ee;border-radius:99px;margin-bottom:8px;"></div>
+          <div style="height:12px;background:#e7e7ee;border-radius:99px;width:88%;margin-bottom:8px;"></div>
+          <div style="height:12px;background:#e7e7ee;border-radius:99px;width:72%;"></div>
+        </div>
+      </div>
+
+      <!-- Signaux repérés -->
+      <div class="lock-card">
+        <div class="lock-card-head">
+          <div>
+            <div class="lock-kicker">🧭 SIGNAUX REPÉRÉS</div>
+            <h3 style="font-size:18px;font-weight:800;line-height:1.25;">Chaque signal expliqué, avec ses autres explications possibles</h3>
+          </div>
+          <span class="lock-badge">🔒</span>
+        </div>
+        <div class="blurred-area">
+          <div style="height:36px;background:#f0f0f5;border-radius:12px;margin-bottom:8px;"></div>
+          <div style="height:36px;background:#f0f0f5;border-radius:12px;"></div>
+        </div>
+      </div>
+
+      <!-- 4 messages à envoyer -->
+      <div class="lock-card">
+        <div class="lock-card-head">
+          <div>
+            <div class="lock-kicker">🤝 LA CONVERSATION À AVOIR</div>
+            <h3 style="font-size:18px;font-weight:800;line-height:1.25;">4 messages à envoyer, à adapter à ta façon de parler</h3>
+          </div>
+          <span class="lock-badge">🔒</span>
+        </div>
+        <div class="blurred-area">
+          <div class="fake-bubble pink-soft"></div>
+          <div class="fake-bubble pink-soft"></div>
+          <div class="fake-bubble pink-soft"></div>
+          <div class="fake-bubble pink-soft"></div>
+        </div>
+      </div>
+
+      <!-- Coach IA -->
+      <div class="lock-card">
+        <div class="lock-card-head">
+          <div>
+            <div class="lock-kicker">💬 COACH IA</div>
+            <h3 style="font-size:18px;font-weight:800;line-height:1.25;">Un coach disponible 24h/24 pour préparer la conversation</h3>
+          </div>
+          <span class="lock-badge">🔒</span>
+        </div>
+        <div class="blurred-area">
+          <div class="fake-bubble gray"></div>
+          <div class="fake-bubble pink"></div>
+          <div class="fake-bubble gray" style="width:70%;"></div>
+        </div>
+      </div>
+
+      <!-- Récap profil Instagram -->
+      <div class="lock-card">
+        <div class="lock-kicker mb-12">📸 PROFIL INSTAGRAM</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <img id="report-avatar" alt="Avatar" style="width:54px;height:54px;border-radius:50%;object-fit:cover;background:#f2f2f7;border:2px solid var(--pink-border);" />
+          <div>
+            <div style="font-size:17px;font-weight:900;">@<span id="report-card-username">pseudo</span></div>
+            <div style="font-size:13px;color:var(--text-muted);">Profil Instagram</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
+          <div style="background:#f7f7fa;border-radius:16px;padding:14px;text-align:center;">
+            <strong id="report-followers" style="display:block;font-size:21px;font-weight:900;">0</strong>
+            <span style="font-size:12.5px;color:var(--text-muted);">Abonnés</span>
+          </div>
+          <div style="background:#f7f7fa;border-radius:16px;padding:14px;text-align:center;">
+            <strong id="report-following" style="display:block;font-size:21px;font-weight:900;">0</strong>
+            <span style="font-size:12.5px;color:var(--text-muted);">Abonnements</span>
+          </div>
+        </div>
+        <div class="text-center" style="border-top:1px solid var(--border);padding-top:16px;">
+          <h4 style="font-size:17px;font-weight:800;margin-bottom:10px;">Ton rapport t'attend</h4>
+          <span class="badge-soft" style="text-transform:none;font-size:12.5px;margin-bottom:14px;">Plus que 2 places restantes</span>
+          <button class="btn-primary" onclick="goScreen('payment')">Débloquer mon rapport complet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 7 : PAIEMENT (SANS CB) ==================== -->
+    <section id="screen-payment" class="screen">
+      <header class="pill-header">
+        <div class="brand-link" onclick="goScreen('landing')">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+              <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>Scanprofil</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-circle-btn" onclick="goScreen('report')" title="Retour">←</button>
+          <button class="icon-circle-btn" onclick="goScreen('landing')" title="Accueil">↪</button>
+        </div>
+      </header>
+
+      <h1 style="font-size:28px;font-weight:900;">Paiement</h1>
+      <div class="pay-price">1 € <span>seulement</span></div>
+
+      <div class="pay-cols">
+        <div class="pay-col left">
+          <h4>CE QUE TU DÉBLOQUES</h4>
+          <ul class="pay-list">
+            <li><span class="check-dot green" style="width:18px;height:18px;font-size:10px;">✓</span> Détection de signaux de tromperie</li>
+            <li><span class="check-dot green" style="width:18px;height:18px;font-size:10px;">✓</span> Score détaillé + explication de chaque signal</li>
+            <li><span class="check-dot green" style="width:18px;height:18px;font-size:10px;">✓</span> Analyse IA de tes conversations</li>
+            <li><span class="check-dot green" style="width:18px;height:18px;font-size:10px;">✓</span> Coach IA 24h/24</li>
+          </ul>
+        </div>
+        <div class="pay-col right">
+          <span class="badge-soft" style="font-size:10px;padding:3px 10px;margin-bottom:8px;">BONUS</span>
+          <div style="font-weight:800;font-size:14.5px;margin-bottom:10px;">Tracker Instagram</div>
+          <ul class="pay-list">
+            <li><span style="color:var(--pink);font-weight:900;">✓</span> Qui est passé sur ton profil</li>
+            <li><span style="color:var(--pink);font-weight:900;">✓</span> Tes nouveaux abonnés et ceux perdus</li>
+            <li><span style="color:var(--pink);font-weight:900;">✓</span> Comptes disparus ou supprimés</li>
+            <li><span style="color:var(--pink);font-weight:900;">✓</span> Analyse de tes stories (bonus)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <span style="font-size:15px;color:var(--text-muted);font-weight:600;">Total aujourd'hui</span>
+          <span style="font-size:24px;font-weight:900;color:var(--pink);">1 €</span>
+        </div>
+
+        <!-- Bouton Continuer : actif quand CGV cochées, action volontairement vide (aucune page CB) -->
+        <button id="btn-pay-continue" class="btn-primary" disabled type="button" onclick="return false;">Continuer</button>
+
+        <label class="cgv-box">
+          <input id="cgv-checkbox" type="checkbox" />
+          <span>J'accepte les <u>CGV</u> et je demande l'accès immédiat au service, ce qui me fait renoncer à mon droit de rétractation.</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ==================== BARRES FLOTTANTES ==================== -->
+    <div id="landing-floating" class="floating-bottom-wrap">
+      <div id="reassurance-toast" class="reassurance-toast">
+        <span class="logo-icon" style="width:34px;height:34px;border-radius:10px;">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+            <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+          </svg>
+        </span>
+        <div style="flex:1;line-height:1.25;">
+          <div id="toast-title" style="font-size:13px;font-weight:800;">La personne n'est jamais prévenue</div>
+          <div id="toast-sub" style="font-size:11.5px;color:var(--text-muted);">Aucune notification, aucun accès à son compte</div>
+        </div>
+        <span id="toast-ico" style="color:var(--pink);">🔒</span>
+      </div>
+
+      <div class="landing-dock">
+        <span class="logo-icon" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer;">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="18" height="13" rx="3.5" stroke="url(#camGrad)" stroke-width="2"/>
+            <path d="M8 6L9.5 3.8H14.5L16 6" stroke="url(#camGrad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12.5" r="3.2" stroke="url(#camGrad)" stroke-width="2"/>
+          </svg>
+        </span>
+        <button class="dock-btn pink" onclick="startPartnerFlow()">💔 Son profil</button>
+        <button class="dock-btn white" onclick="startSelfFlow()">👤 Mon profil</button>
+      </div>
+    </div>
+
+    <div id="report-floating" class="floating-bottom-wrap" style="display:none;">
+      <div class="report-sticky-bar">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="width:36px;height:36px;border-radius:50%;background:var(--pink-soft);color:var(--pink);display:flex;align-items:center;justify-content:center;">🔒</span>
+          <div style="font-size:13.5px;">
+            <strong>Ton rapport t'attend</strong>
+            <div style="font-size:12px;color:var(--text-muted);"><span style="filter:blur(3px);">analyse complète</span> · rapport verrouillé</div>
+          </div>
+        </div>
+        <button class="btn-primary" style="padding:14px;" onclick="goScreen('payment')">🔒 Débloquer mon rapport &nbsp; →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API_BASE_URL = "https://scanprofil.kjh27r4i-70a.workers.dev";
+
+    const FALLBACK_AVATAR =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe4f0"/><stop offset="100%" stop-color="#f3e8ff"/></linearGradient></defs>
+          <rect width="120" height="120" fill="url(#g)"/>
+          <circle cx="60" cy="46" r="22" fill="#d8b4fe"/>
+          <path d="M22 110c6-24 22-34 38-34s32 10 38 34" fill="#d8b4fe"/>
+        </svg>`
+      );
+
+    const state = {
+      mode: "partner", // 'partner' | 'self'
+      gender: "fille", // 'fille' | 'garcon'
+      profile: {
+        username: "",
+        full_name: "",
+        posts: 0,
+        followers: 0,
+        following: 0,
+        avatar: FALLBACK_AVATAR,
+        is_verified: false,
+      },
+      prepTimer: null,
+    };
+
+    function formatNumberFR(n) {
+      const num = Number(n) || 0;
+      return num.toLocaleString("fr-FR");
+    }
+
+    function getCurrentTimeFR() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      return `Relevé à ${hh} h ${mm}`;
+    }
+
+    function goScreen(name) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById(`screen-${name}`);
+      if (target) target.classList.add("active");
+
+      document.getElementById("landing-floating").style.display = name === "landing" ? "block" : "none";
+      document.getElementById("report-floating").style.display = name === "report" ? "block" : "none";
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function startPartnerFlow() {
+      state.mode = "partner";
+      goScreen("gender");
+    }
+
+    function startSelfFlow() {
+      state.mode = "self";
+      document.getElementById("error-self").classList.remove("visible");
+      goScreen("username-self");
+    }
+
+    function selectGender(g) {
+      state.gender = g;
+      const isGirl = g === "fille";
+      document.getElementById("partner-subtitle").textContent = isGirl
+        ? "Entre le pseudo Instagram de ta partenaire : on relève ce que son profil public laisse voir."
+        : "Entre le pseudo Instagram de ton partenaire : on relève ce que son profil public laisse voir.";
+      document.getElementById("input-partner-username").placeholder = isGirl
+        ? "pseudo de ta partenaire"
+        : "pseudo de ton partenaire";
+      document.getElementById("error-partner").classList.remove("visible");
+      goScreen("username-partner");
+    }
+
+    function backToUsernameInput() {
+      if (state.mode === "self") goScreen("username-self");
+      else goScreen("username-partner");
+    }
+
+    // Activation dynamique des boutons Analyser
+    function bindUsernameInput(inputId, btnId, errorId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const err = document.getElementById(errorId);
+
+      input.addEventListener("input", () => {
+        const cleaned = input.value.trim().replace(/^@+/, "");
+        btn.disabled = cleaned.length === 0;
+        err.classList.remove("visible");
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !btn.disabled) {
+          btn.click();
+        }
+      });
+    }
+
+    bindUsernameInput("input-partner-username", "btn-analyze-partner", "error-partner");
+    bindUsernameInput("input-self-username", "btn-analyze-self", "error-self");
+
+    async function analyzeUsername(mode) {
+      const isSelf = mode === "self";
+      const input = document.getElementById(isSelf ? "input-self-username" : "input-partner-username");
+      const btn = document.getElementById(isSelf ? "btn-analyze-self" : "btn-analyze-partner");
+      const errBox = document.getElementById(isSelf ? "error-self" : "error-partner");
+
+      const username = input.value.trim().replace(/^@+/, "").replace(/\s+/g, "");
+      if (!username) return;
+
+      errBox.classList.remove("visible");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Recherche du compte...`;
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/ig?username=${encodeURIComponent(username)}`);
+        const data = await res.json().catch(() => null);
+
+        if (!res.ok || !data || !data.found) {
+          throw new Error(data?.error || "Compte Instagram introuvable ou inaccessible pour le moment.");
+        }
+
+        const proxiedAvatar = data.avatar
+          ? `${API_BASE_URL}/api/img?url=${encodeURIComponent(data.avatar)}`
+          : FALLBACK_AVATAR;
+
+        state.profile = {
+          username: data.username || username,
+          full_name: data.full_name || "",
+          posts: data.posts ?? 0,
+          followers: data.followers ?? 0,
+          following: data.following ?? 0,
+          avatar: proxiedAvatar,
+          is_verified: Boolean(data.is_verified),
+        };
+
+        renderConfirmScreen();
+        goScreen("confirm");
+      } catch (err) {
+        errBox.textContent = err.message || "Impossible de contacter le serveur d'analyse.";
+        errBox.classList.add("visible");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyser";
+      }
+    }
+
+    function setAvatarWithFallback(imgEl, src) {
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_AVATAR;
+      };
+      imgEl.src = src || FALLBACK_AVATAR;
+    }
+
+    function renderConfirmScreen() {
+      const p = state.profile;
+      const isSelf = state.mode === "self";
+
+      document.getElementById("confirm-title").textContent = isSelf
+        ? "Est-ce bien ton compte ?"
+        : "Est-ce bien son compte ?";
+      document.getElementById("btn-confirm-yes").textContent = isSelf
+        ? "✓ C'est bien mon compte"
+        : "✓ C'est bien son compte";
+      document.getElementById("btn-confirm-no").textContent = isSelf
+        ? "✕ Ce n'est pas mon compte"
+        : "✕ Ce n'est pas lui/elle";
+
+      document.getElementById("confirm-username").textContent = p.username;
+      document.getElementById("confirm-fullname").textContent = p.full_name || p.username;
+      document.getElementById("confirm-posts").textContent = formatNumberFR(p.posts);
+      document.getElementById("confirm-followers").textContent = formatNumberFR(p.followers);
+      document.getElementById("confirm-following").textContent = formatNumberFR(p.following);
+      document.getElementById("confirm-time").textContent = getCurrentTimeFR();
+
+      const badge = document.getElementById("confirm-verified");
+      badge.classList.toggle("visible", Boolean(p.is_verified));
+
+      setAvatarWithFallback(document.getElementById("confirm-avatar"), p.avatar);
+    }
+
+    function startPreparation() {
+      const p = state.profile;
+      document.getElementById("prep-username").textContent = p.username;
+      setAvatarWithFallback(document.getElementById("prep-avatar"), p.avatar);
+
+      goScreen("preparation");
+
+      const bar = document.getElementById("prep-bar");
+      const pctEl = document.getElementById("prep-percent");
+      const stepEls = Array.from(document.querySelectorAll("#prep-steps-list .prep-step"));
+
+      stepEls.forEach((el) => el.classList.remove("active", "done"));
+      bar.style.width = "0%";
+      pctEl.textContent = "0 %";
+
+      if (state.prepTimer) clearInterval(state.prepTimer);
+
+      const duration = 4800;
+      const start = Date.now();
+
+      state.prepTimer = setInterval(() => {
+        const elapsed = Date.now() - start;
+        const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+        bar.style.width = pct + "%";
+        pctEl.textContent = pct + " %";
+
+        const currentIdx = Math.min(4, Math.floor(pct / 20));
+        stepEls.forEach((el, idx) => {
+          el.classList.remove("active", "done");
+          if (idx < currentIdx || pct === 100) el.classList.add("done");
+          else if (idx === currentIdx) el.classList.add("active");
+        });
+
+        if (pct >= 100) {
+          clearInterval(state.prepTimer);
+          state.prepTimer = null;
+          renderReportScreen();
+          setTimeout(() => goScreen("report"), 350);
+        }
+      }, 80);
+    }
+
+    function cancelPreparation() {
+      if (state.prepTimer) {
+        clearInterval(state.prepTimer);
+        state.prepTimer = null;
+      }
+      goScreen("confirm");
+    }
+
+    function renderReportScreen() {
+      const p = state.profile;
+      document.getElementById("report-username").textContent = p.username;
+      document.getElementById("report-card-username").textContent = p.username;
+      document.getElementById("report-followers").textContent = formatNumberFR(p.followers);
+      document.getElementById("report-following").textContent = formatNumberFR(p.following);
+      setAvatarWithFallback(document.getElementById("report-avatar"), p.avatar);
+    }
+
+    // CGV Checkbox -> active le bouton Continuer (clic volontairement sans action)
+    document.getElementById("cgv-checkbox").addEventListener("change", (e) => {
+      document.getElementById("btn-pay-continue").disabled = !e.target.checked;
+    });
+
+    // FAQ accordéon
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+        if (!wasOpen) item.classList.add("open");
+      });
+    });
+
+    // Hero rotating word
+    const heroWords = ["ton mec", "ta meuf", "ton ex", "ton crush"];
+    let heroIdx = 0;
+    setInterval(() => {
+      const el = document.getElementById("hero-rotating-word");
+      if (!el) return;
+      el.style.opacity = "0";
+      setTimeout(() => {
+        heroIdx = (heroIdx + 1) % heroWords.length;
+        el.textContent = heroWords[heroIdx];
+        el.style.opacity = "1";
+      }, 240);
+    }, 2600);
+
+    // Reassurance toast rotation
+    const toasts = [
+      { title: "La personne n'est jamais prévenue", sub: "Aucune notification, aucun accès à son compte", ico: "👁️" },
+      { title: "Marche aussi sur les comptes privés", sub: "Tes réponses et tes données suffisent", ico: "🔒" },
+      { title: "Résultats en quelques secondes", sub: "Son pseudo suffit, rien à installer", ico: "⚡" },
+    ];
+    let toastIdx = 0;
+    setInterval(() => {
+      const box = document.getElementById("reassurance-toast");
+      if (!box) return;
+      box.style.opacity = "0";
+      setTimeout(() => {
+        toastIdx = (toastIdx + 1) % toasts.length;
+        document.getElementById("toast-title").textContent = toasts[toastIdx].title;
+        document.getElementById("toast-sub").textContent = toasts[toastIdx].sub;
+        document.getElementById("toast-ico").textContent = toasts[toastIdx].ico;
+        box.style.opacity = "1";
+      }, 300);
+    }, 4200);
+
+    // Onglets "Ce qu'on trouve"
+    const tabContents = {
+      visites: `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong>Ils sont passés sur ton profil</strong>
+          <strong style="color:var(--pink);">143</strong>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div><strong>lou.vsr</strong><div style="font-size:11.5px;color:#777">Passée sur ton profil · il y a 2 h</div></div>
+            <span class="found-pill" style="font-size:11px;">✓ Repéré</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div><strong>ines.lvr</strong><div style="font-size:11.5px;color:#777">Passée sur ton profil · hier</div></div>
+            <span style="background:#f3f3f7;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;">Relevé...</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div><strong>mehdi_bnd</strong><div style="font-size:11.5px;color:#777">Demande d'abonnement · il y a 3 j</div></div>
+            <span style="background:#f3f3f7;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;">Relevé...</span>
+          </div>
+        </div>
+        <p class="text-center mt-12" style="font-size:12.5px;color:var(--text-muted);">Qui est passé sur ton profil cette semaine, et quand.</p>
+      `,
+      admirateurs: `
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <strong>Admirateurs secrets repérés</strong><strong style="color:var(--pink);">12</strong>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+          Identifie les comptes qui reviennent consulter ton profil plusieurs fois par semaine sans jamais liker tes publications.
+        </p>
+      `,
+      abonnes: `
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <strong>Mouvements d'abonnés</strong><strong style="color:var(--pink);">+7 / -5</strong>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+          Vois en un coup d'œil qui s'est désabonné, qui ne te suit pas en retour et quels comptes ont été désactivés.
+        </p>
+      `,
+      score: `
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <strong>Score de transparence</strong><strong style="color:var(--pink);">62 / 100</strong>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+          Un indicateur clair, signal par signal, accompagné à chaque fois d'explications neutres pour éviter les conclusions hâtives.
+        </p>
+      `,
+      coach: `
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <strong>Coach IA disponible 24h/24</strong><span class="found-pill" style="font-size:11px;">En ligne</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+          Prépare tes messages sereinement avec 4 formulations prêtes à adapter à ta façon de parler.
+        </p>
+      `,
+    };
+
+    function renderTab(key) {
+      document.getElementById("tab-preview-card").innerHTML = tabContents[key] || tabContents.visites;
+    }
+
+    document.querySelectorAll("#report-tabs .tab-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#report-tabs .tab-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTab(btn.dataset.tab);
+      });
+    });
+
+    renderTab("visites");
+  </script>
+</body>
+</html>
